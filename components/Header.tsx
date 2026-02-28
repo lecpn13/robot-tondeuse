@@ -14,14 +14,22 @@ const navLinks = [
       { href: "/robot-tondeuse-stihl", label: "Stihl" },
       { href: "/robot-tondeuse-worx", label: "Worx" },
       { href: "/robot-tondeuse-parkside", label: "Parkside" },
+      { href: "/robot-tondeuse-gardena", label: "Gardena" },
+      { href: "/robot-tondeuse-mammotion", label: "Mammotion" },
+      { href: "/robot-tondeuse-segway", label: "Segway" },
+      { href: "/robot-tondeuse-ecovacs", label: "Ecovacs" },
     ],
   },
   {
     href: "#",
     label: "Par surface",
     sous: [
-      { href: "/robot-tondeuse-1000m2", label: "1000m2" },
+      { href: "/robot-tondeuse-500m2", label: "500m²" },
+      { href: "/robot-tondeuse-1000m2", label: "1000m²" },
+      { href: "/robot-tondeuse-2000m2", label: "2000m²" },
+      { href: "/robot-tondeuse-3000m2", label: "3000m²+" },
       { href: "/robot-tondeuse-sans-fil-peripherique", label: "Sans fil" },
+      { href: "/robot-tondeuse-gps", label: "GPS / RTK" },
     ],
   },
   {
