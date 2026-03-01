@@ -1,697 +1,278 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Link from "next/link";
+import Script from "next/script";
 import robots from "@/data/robots.json";
 import type { Robot } from "@/data/types";
-import FAQ from "@/components/FAQ";
-import BoutonAmazon from "@/components/BoutonAmazon";
-import NoteEtoiles from "@/components/NoteEtoiles";
+import CarteRobot from "@/components/CarteRobot";
 
 export const metadata: Metadata = {
-  title:
-    "Meilleur Robot Tondeuse 2026 : Comparatif Complet de 24 Modèles Testés",
+  title: "Meilleur Robot Tondeuse 2026 — Comparatif Indépendant | RobotTondeuse.fr",
   description:
-    "Découvrez notre sélection indépendante des meilleurs robots tondeuses 2026 : Husqvarna, Kress, Stihl, Worx. Comparez les prix, performances et technologies. Guide d'achat expert.",
+    "Comparez les meilleurs robots tondeuses 2026 : Husqvarna, Kress, Stihl, Worx. Comparatifs honnêtes, avis détaillés et meilleurs prix Amazon France.",
   alternates: { canonical: "https://www.robottondeuse.fr" },
 };
 
 const typedRobots = robots as Robot[];
 
-const husqvarna320 = typedRobots.find(
-  (r) => r.slug === "husqvarna-automower-320-nera"
-)!;
-const kress121 = typedRobots.find((r) => r.slug === "kress-kr121e-mission")!;
-const luba2 = typedRobots.find(
-  (r) => r.slug === "mammotion-luba-2-awd-3000"
-)!;
+const top5 = [...typedRobots].sort((a, b) => b.note - a.note).slice(0, 5);
 
-const faqItems = [
+const trustItems = [
   {
-    question: "Quel est le meilleur robot tondeuse en 2026 ?",
-    reponse:
-      "Le meilleur robot tondeuse dépend de vos besoins. Pour un rapport qualité/prix exceptionnel, le Kress KR121E à 549€ est imbattable sur 1000m2. Pour le haut de gamme sans compromis, l'Husqvarna Automower 320 Nera avec technologie sans fil EPOS est la référence. Pour les grands terrains, le Mammotion Luba 2 AWD avec GPS de précision millimétrique est incomparable.",
+    icon: "🔍",
+    titre: "Comparatifs indépendants",
+    desc: "Aucun partenariat marque. Nos classements sont basés sur des critères objectifs.",
   },
   {
-    question: "Combien coûte un robot tondeuse ?",
-    reponse:
-      "Les prix vont de 199€ pour le Parkside PAMRS 500 (entrée de gamme pour 500m2) jusqu'à plus de 2000€ pour des modèles haut de gamme comme le Mammotion Luba 2 AWD (3000m2, GPS+RTK). La majorité des jardiniers trouvent leur bonheur entre 400€ et 800€. Comptez également 100-300€ pour l'installation professionnelle du fil périphérique.",
+    icon: "💰",
+    titre: "Meilleurs prix Amazon",
+    desc: "Tous nos liens pointent vers Amazon France pour les meilleures offres.",
   },
   {
-    question: "Qu'est-ce qu'un robot tondeuse sans fil périphérique ?",
-    reponse:
-      "Un robot tondeuse sans fil périphérique utilise le GPS, le RTK ou la Vision par IA pour délimiter et cartographier votre jardin sans avoir besoin d'enterrer un fil de délimitation. Plus simple à installer (souvent en moins d'une heure), il est idéal pour les jardins complexes avec plusieurs zones. La technologie RTK offre une précision centimétrique.",
+    icon: "✅",
+    titre: `${typedRobots.length} modèles analysés`,
+    desc: "Chaque robot est évalué sur la surface, le bruit, les pentes et la technologie.",
+  },
+];
+
+const categories = [
+  {
+    href: "/meilleur-robot-tondeuse",
+    emoji: "🏆",
+    titre: "Meilleur Robot Tondeuse",
+    description: "Notre sélection des 5 meilleurs robots toutes catégories confondues.",
+    borderColor: "#FF6B00",
+    badge: "bg-orange-100 text-orange-800",
+    image: "/images/produits/husqvarna-automower-310-mark-ii.jpg",
+    imageAlt: "Husqvarna Automower 310 — meilleur robot tondeuse",
   },
   {
-    question: "Peut-on utiliser un robot tondeuse sous la pluie ?",
-    reponse:
-      "Oui, la plupart des robots tondeuses modernes sont conçus pour fonctionner sous une légère pluie (indice IPX4 minimum). Certains modèles disposent même d'un capteur de pluie et rentrent automatiquement à leur base en cas d'averse. Évitez cependant les orages et les fortes pluies pour prolonger la durée de vie de votre appareil.",
+    href: "/robot-tondeuse-sans-fil-peripherique",
+    emoji: "📡",
+    titre: "Sans Fil Périphérique",
+    description: "GPS, RTK et Vision AI : les robots qui se passent du câble à enterrer.",
+    borderColor: "#2d6a2d",
+    badge: "bg-green-100 text-green-800",
+    image: "/images/produits/husqvarna-automower-320-nera.jpg",
+    imageAlt: "Husqvarna 320 Nera — robot sans fil GPS",
   },
   {
-    question: "Quelle surface un robot tondeuse peut-il couvrir ?",
-    reponse:
-      "La surface couverte dépend du modèle. Les entrées de gamme couvrent 250-500m2 (Parkside, Gardena Sileno Minimo). Les modèles milieu de gamme gèrent 750m2 à 1500m2 (Kress, Stihl, Worx). Les modèles haut de gamme peuvent couvrir jusqu'à 3000m2 et plus (Husqvarna 430X, Mammotion Luba 2). Prenez toujours un modèle avec 20% de marge par rapport à votre surface réelle.",
+    href: "/robot-tondeuse-500m2",
+    emoji: "🏡",
+    titre: "Petit Jardin (≤ 500m²)",
+    description: "Modèles compacts et abordables pour les petites surfaces.",
+    borderColor: "#0891b2",
+    badge: "bg-cyan-100 text-cyan-800",
+    image: "/images/produits/parkside-pamrs-500-a1.jpg",
+    imageAlt: "Parkside PAMRS 500 — robot pour petit jardin",
   },
   {
-    question: "Combien consomme un robot tondeuse en électricité ?",
-    reponse:
-      "Un robot tondeuse consomme en moyenne 10 à 30 watts en fonctionnement, soit environ 3 à 10 kWh par mois. Au tarif actuel de l'électricité en France (environ 0,25€/kWh), cela représente moins de 3€ par mois. C'est environ 10 fois moins qu'une tondeuse thermique classique. Le coût électrique annuel d'un robot tondeuse est généralement inférieur à 30€.",
+    href: "/robot-tondeuse-1000m2",
+    emoji: "🌿",
+    titre: "Jardin Moyen (1000m²)",
+    description: "Le segment le plus populaire, excellent rapport qualité/prix.",
+    borderColor: "#7c3aed",
+    badge: "bg-purple-100 text-purple-800",
+    image: "/images/produits/kress-kr121e-mission.svg",
+    imageAlt: "Kress KR121E — robot pour 1000m²",
   },
 ];
 
 const brandCards = [
-  {
-    nom: "Husqvarna",
-    tagline: "Leader mondial",
-    prix: "499€ - 2199€",
-    count: "4 modèles",
-    href: "/robot-tondeuse-husqvarna",
-  },
-  {
-    nom: "Kress",
-    tagline: "Meilleur rapport Q/P",
-    prix: "399€ - 999€",
-    count: "4 modèles",
-    href: "/robot-tondeuse-kress",
-  },
-  {
-    nom: "Stihl",
-    tagline: "Qualité allemande",
-    prix: "599€ - 999€",
-    count: "3 modèles",
-    href: "/robot-tondeuse-stihl",
-  },
-  {
-    nom: "Worx",
-    tagline: "Innovation IA",
-    prix: "349€ - 999€",
-    count: "3 modèles",
-    href: "/robot-tondeuse-worx",
-  },
-  {
-    nom: "Parkside",
-    tagline: "Prix imbattables",
-    prix: "199€ - 299€",
-    count: "2 modèles",
-    href: "/robot-tondeuse-parkside",
-  },
-  {
-    nom: "Gardena",
-    tagline: "Design suédois",
-    prix: "299€ - 799€",
-    count: "3 modèles",
-    href: "/robot-tondeuse-gardena",
-  },
-  {
-    nom: "Mammotion",
-    tagline: "GPS de précision",
-    prix: "799€ - 1999€",
-    count: "2 modèles",
-    href: "/robot-tondeuse-mammotion",
-  },
-  {
-    nom: "Segway",
-    tagline: "Technologie GPS",
-    prix: "799€ - 1299€",
-    count: "2 modèles",
-    href: "/robot-tondeuse-segway",
-  },
+  { nom: "Husqvarna",  emoji: "🟢", href: "/robot-tondeuse-husqvarna",  color: "#1a3c1a", count: "4 modèles", prix: "499€"  },
+  { nom: "Kress",      emoji: "🟩", href: "/robot-tondeuse-kress",      color: "#16a34a", count: "4 modèles", prix: "399€"  },
+  { nom: "Stihl",      emoji: "🟠", href: "/robot-tondeuse-stihl",      color: "#ea580c", count: "3 modèles", prix: "599€"  },
+  { nom: "Worx",       emoji: "🔵", href: "/robot-tondeuse-worx",       color: "#2563eb", count: "3 modèles", prix: "349€"  },
+  { nom: "Parkside",   emoji: "🔴", href: "/robot-tondeuse-parkside",   color: "#dc2626", count: "2 modèles", prix: "199€"  },
+  { nom: "Gardena",    emoji: "🌱", href: "/robot-tondeuse-gardena",    color: "#059669", count: "3 modèles", prix: "299€"  },
+  { nom: "Mammotion",  emoji: "🤖", href: "/robot-tondeuse-mammotion",  color: "#0891b2", count: "2 modèles", prix: "799€"  },
+  { nom: "Segway",     emoji: "🛴", href: "/robot-tondeuse-segway",     color: "#7c3aed", count: "2 modèles", prix: "799€"  },
 ];
 
-const surfaceCards = [
-  {
-    label: "Petit jardin (jusqu'à 500m²)",
-    description: "Modèles compacts et abordables",
-    href: "/robot-tondeuse-500m2",
-  },
-  {
-    label: "Jardin moyen (500-1000m²)",
-    description: "Le segment le plus populaire",
-    href: "/robot-tondeuse-1000m2",
-  },
-  {
-    label: "Grand jardin (1000-2000m²)",
-    description: "Puissance et autonomie",
-    href: "/robot-tondeuse-2000m2",
-  },
-  {
-    label: "Très grand (2000m²+)",
-    description: "GPS ou RTK obligatoire",
-    href: "/robot-tondeuse-3000m2",
-  },
-];
-
-export default function Home() {
+export default function HomePage() {
   return (
-    <>
-      {/* Schema.org JSON-LD: WebSite */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "RobotTondeuse.fr",
-            url: "https://www.robottondeuse.fr",
-            description:
-              "Comparatif des meilleurs robots tondeuses 2026",
-            potentialAction: {
-              "@type": "SearchAction",
-              target:
-                "https://www.robottondeuse.fr/recherche?q={search_term_string}",
-              "query-input": "required name=search_term_string",
-            },
-          }),
-        }}
-      />
+    <div className="min-h-screen" style={{ color: "#333" }}>
 
-      {/* Schema.org JSON-LD: FAQPage */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            mainEntity: faqItems.map((item) => ({
-              "@type": "Question",
-              name: item.question,
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: item.reponse,
-              },
-            })),
-          }),
-        }}
-      />
+      {/* ── HERO ──────────────────────────────────────────────────────── */}
+      <section
+        className="relative overflow-hidden text-white"
+        style={{ background: "linear-gradient(135deg, #1a3c1a 0%, #2d6a2d 100%)" }}
+      >
+        <div className="absolute top-0 right-0 w-96 h-96 rounded-full opacity-10 pointer-events-none -translate-y-1/3 translate-x-1/3" style={{ backgroundColor: "white" }} aria-hidden="true" />
+        <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full opacity-10 pointer-events-none translate-y-1/3 -translate-x-1/3" style={{ backgroundColor: "white" }} aria-hidden="true" />
 
-      {/* ========== 1. HERO ========== */}
-      <section className="bg-gradient-to-br from-green-900 via-gray-800 to-gray-900 px-4 py-16 text-center text-white md:py-24">
-        <div className="mx-auto max-w-4xl">
-          <h1 className="mb-4 text-3xl font-extrabold leading-tight md:text-5xl">
-            Meilleur Robot Tondeuse 2026 :{" "}
-            <span className="text-orange">
-              Comparatif Complet de 24 Modèles Testés
-            </span>
-          </h1>
-          <p className="mx-auto mb-8 max-w-3xl text-lg text-gray-300 md:text-xl">
-            Découvrez notre sélection indépendante des meilleurs robots
-            tondeuses du marché : Husqvarna, Kress, Stihl, Worx et bien
-            d&apos;autres. Comparez les prix, les performances et les
-            technologies pour faire le bon choix.
-          </p>
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-16">
 
-          {/* Stats badges */}
-          <div className="mx-auto mb-10 flex max-w-2xl flex-wrap items-center justify-center gap-4 md:gap-8">
-            <span className="rounded-full border border-gray-600 bg-gray-800/50 px-4 py-2 text-sm font-medium text-gray-200">
-              24 modèles comparés
-            </span>
-            <span className="rounded-full border border-gray-600 bg-gray-800/50 px-4 py-2 text-sm font-medium text-gray-200">
-              8 marques testées
-            </span>
-            <span className="rounded-full border border-gray-600 bg-gray-800/50 px-4 py-2 text-sm font-medium text-gray-200">
-              Mise à jour février 2026
-            </span>
-          </div>
+            {/* Texte */}
+            <div className="flex-1 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 bg-white/10 text-white text-sm font-semibold px-4 py-1.5 rounded-full mb-8 border border-white/20">
+                <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                Mis à jour en 2026 — {typedRobots.length} modèles analysés
+              </div>
 
-          {/* 2 CTA buttons */}
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              href="/meilleur-robot-tondeuse"
-              className="inline-flex items-center gap-2 rounded-lg bg-orange px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-orange-dark"
-            >
-              Voir le comparatif complet
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </Link>
-            <Link
-              href="/robot-tondeuse-sans-fil-peripherique"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Robot sans fil périphérique
-            </Link>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight mb-6 text-white">
+                Trouvez le Meilleur
+                <br />
+                <span style={{ color: "#FF9900" }}>Robot Tondeuse 2026</span>
+              </h1>
+
+              <p className="text-lg sm:text-xl text-white/75 leading-relaxed max-w-2xl mb-10">
+                Comparatifs honnêtes, avis détaillés et meilleurs prix Amazon — pour choisir
+                le robot tondeuse idéal sans vous perdre dans la jungle des marques.
+              </p>
+
+              <div className="flex flex-wrap justify-center lg:justify-start gap-x-10 gap-y-4">
+                {[
+                  { val: `${typedRobots.length}`, label: "modèles testés" },
+                  { val: "8",                      label: "marques analysées" },
+                  { val: "100%",                   label: "avis indépendants" },
+                ].map((s) => (
+                  <div key={s.label} className="text-center">
+                    <p className="text-3xl font-extrabold text-white">{s.val}</p>
+                    <p className="text-sm text-white/55 mt-0.5">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Image hero */}
+            <div className="flex-shrink-0 w-full max-w-xs lg:max-w-sm">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/produits/husqvarna-automower-320-nera.jpg"
+                alt="Husqvarna Automower 320 Nera — robot tondeuse premium sans fil"
+                className="w-full h-auto"
+                style={{ filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.5))" }}
+              />
+            </div>
+
           </div>
         </div>
       </section>
 
-      {/* ========== 2. TOP 3 RECOMMANDATIONS ========== */}
-      <section className="bg-gray-light px-4 py-16">
-        <div className="mx-auto max-w-7xl">
-          <h2 className="mb-10 text-center text-2xl font-bold text-gray-800 md:text-3xl">
-            Nos 3 Meilleures Sélections pour 2026
-          </h2>
-          <div className="grid gap-8 md:grid-cols-3">
-            {/* Meilleur global */}
-            <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
-              <div className="bg-orange px-4 py-3 text-center">
-                <p className="text-sm font-bold text-white">
-                  🥇 Meilleur global
-                </p>
-              </div>
-              <Link
-                href={`/robot-tondeuse/${husqvarna320.slug}`}
-                className="block bg-green-100 p-6"
-              >
-                <div className="flex h-40 items-center justify-center text-6xl">
-                  🤖
-                </div>
-              </Link>
-              <div className="p-5">
-                <p className="mb-1 text-xs font-medium uppercase tracking-wide text-gray-500">
-                  {husqvarna320.marque}
-                </p>
-                <Link href={`/robot-tondeuse/${husqvarna320.slug}`}>
-                  <h3 className="mb-2 text-lg font-bold text-gray-800 hover:text-orange">
-                    {husqvarna320.nom}
-                  </h3>
-                </Link>
-                <NoteEtoiles note={husqvarna320.note} taille={16} />
-                <div className="mt-3 flex items-center justify-between">
-                  <span className="text-2xl font-bold text-gray-800">
-                    {husqvarna320.prix}€
-                  </span>
-                  <span className="rounded-full bg-gray-light px-3 py-1 text-xs font-medium text-gray-600">
-                    {husqvarna320.surface_m2}m²
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                  La référence absolue du marché. Technologie EPOS sans
-                  fil, silencieux, 2200m2. Le choix des jardiniers
-                  exigeants qui veulent la tranquillité d&apos;esprit.
-                </p>
-                <div className="mt-4">
-                  <BoutonAmazon href={husqvarna320.lien_amazon} />
-                </div>
-              </div>
-            </div>
+      {/* ── POURQUOI NOUS FAIRE CONFIANCE ─────────────────────────────── */}
+      <section className="bg-white border-b border-gray-100 py-12 sm:py-14">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
-            {/* Meilleur rapport qualité/prix */}
-            <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
-              <div className="bg-orange px-4 py-3 text-center">
-                <p className="text-sm font-bold text-white">
-                  🏆 Meilleur rapport qualité-prix
-                </p>
-              </div>
-              <Link
-                href={`/robot-tondeuse/${kress121.slug}`}
-                className="block bg-green-100 p-6"
-              >
-                <div className="flex h-40 items-center justify-center text-6xl">
-                  🤖
-                </div>
-              </Link>
-              <div className="p-5">
-                <p className="mb-1 text-xs font-medium uppercase tracking-wide text-gray-500">
-                  {kress121.marque}
-                </p>
-                <Link href={`/robot-tondeuse/${kress121.slug}`}>
-                  <h3 className="mb-2 text-lg font-bold text-gray-800 hover:text-orange">
-                    {kress121.nom}
-                  </h3>
-                </Link>
-                <NoteEtoiles note={kress121.note} taille={16} />
-                <div className="mt-3 flex items-center justify-between">
-                  <span className="text-2xl font-bold text-gray-800">
-                    {kress121.prix}€
-                  </span>
-                  <span className="rounded-full bg-gray-light px-3 py-1 text-xs font-medium text-gray-600">
-                    {kress121.surface_m2}m²
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                  Le meilleur rapport qualité/prix du marché. Fiable,
-                  précis, 1000m2 couverts. Une alternative sérieuse aux
-                  grandes marques à prix réduit.
-                </p>
-                <div className="mt-4">
-                  <BoutonAmazon href={kress121.lien_amazon} />
-                </div>
-              </div>
-            </div>
+          <div className="text-center mb-10">
+            <h2 className="text-2xl font-extrabold mb-3" style={{ color: "#1a3c1a" }}>
+              Pourquoi nous faire confiance ?
+            </h2>
+            <div className="mx-auto w-12 h-1 rounded-full" style={{ backgroundColor: "#FF9900" }} />
+          </div>
 
-            {/* Meilleur sans fil */}
-            <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg">
-              <div className="bg-orange px-4 py-3 text-center">
-                <p className="text-sm font-bold text-white">
-                  📡 Meilleur sans fil
-                </p>
-              </div>
-              <Link
-                href={`/robot-tondeuse/${luba2.slug}`}
-                className="block bg-green-100 p-6"
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {trustItems.map((item) => (
+              <div
+                key={item.titre}
+                className="flex flex-col items-center text-center p-6 rounded-2xl bg-gray-50 border border-gray-100"
               >
-                <div className="flex h-40 items-center justify-center text-6xl">
-                  🤖
-                </div>
-              </Link>
-              <div className="p-5">
-                <p className="mb-1 text-xs font-medium uppercase tracking-wide text-gray-500">
-                  {luba2.marque}
-                </p>
-                <Link href={`/robot-tondeuse/${luba2.slug}`}>
-                  <h3 className="mb-2 text-lg font-bold text-gray-800 hover:text-orange">
-                    {luba2.nom}
-                  </h3>
-                </Link>
-                <NoteEtoiles note={luba2.note} taille={16} />
-                <div className="mt-3 flex items-center justify-between">
-                  <span className="text-2xl font-bold text-gray-800">
-                    {luba2.prix}€
-                  </span>
-                  <span className="rounded-full bg-gray-light px-3 py-1 text-xs font-medium text-gray-600">
-                    {luba2.surface_m2}m²
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-gray-600">
-                  Le nec plus ultra de la technologie sans fil. GPS + RTK
-                  de précision millimétrique, 4 roues motrices, 3000m2.
-                  Parfait pour les grands terrains complexes.
-                </p>
-                <div className="mt-4">
-                  <BoutonAmazon href={luba2.lien_amazon} />
-                </div>
+                <span className="text-4xl mb-4">{item.icon}</span>
+                <h3 className="font-bold mb-2" style={{ color: "#1a3c1a" }}>{item.titre}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: "#555" }}>{item.desc}</p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ========== 3. INTRODUCTION EDITORIALE (300+ mots) ========== */}
-      <section className="bg-white px-4 py-16">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="mb-6 text-center text-2xl font-bold text-gray-800 md:text-3xl">
-            Pourquoi Adopter un Robot Tondeuse en 2026 ?
-          </h2>
-          <div className="space-y-4 leading-relaxed text-gray-600">
-            <p>
-              En 2026, le robot tondeuse n&apos;est plus un gadget réservé
-              aux passionnés de technologie : c&apos;est devenu un outil
-              indispensable pour tous les propriétaires de jardin qui
-              veulent une pelouse impeccable sans y consacrer leurs
-              week-ends. Le gain de temps est spectaculaire : là où une
-              tonte manuelle vous mobilise 2 à 3 heures chaque semaine, le
-              robot travaille en toute autonomie, 7 jours sur 7, pour
-              maintenir votre gazon à la hauteur idéale. Le résultat ? Une
-              pelouse plus dense, plus verte et plus saine grâce au
-              mulching continu qui recycle les micro-brins d&apos;herbe en
-              engrais naturel. Sur le plan économique, l&apos;investissement
-              initial (de 199€ à 2000€+) est rapidement amorti : plus
-              besoin d&apos;essence, d&apos;entretien coûteux d&apos;une
-              tondeuse thermique, ni de faire appel à un jardinier. La
-              consommation électrique d&apos;un robot tondeuse ne dépasse
-              pas 30€ par an.
+      {/* ── CATÉGORIES PAR TECHNOLOGIE ────────────────────────────────── */}
+      <section className="py-14 sm:py-20" style={{ backgroundColor: "#f8f9fa" }}>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-3" style={{ color: "#1a3c1a" }}>
+              Choisissez votre catégorie
+            </h2>
+            <div className="mx-auto w-12 h-1 rounded-full mb-4" style={{ backgroundColor: "#FF9900" }} />
+            <p className="max-w-xl mx-auto text-sm sm:text-base" style={{ color: "#555" }}>
+              Chaque jardin est différent. Trouvez le robot tondeuse
+              qui correspond exactement à vos besoins.
             </p>
-            <p>
-              Le marché a considérablement évolué ces dernières années. En
-              2026, l&apos;offre s&apos;étend de 199€ avec le{" "}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {categories.map((cat) => (
               <Link
-                href="/robot-tondeuse-parkside"
-                className="text-orange hover:underline"
+                key={cat.href}
+                href={cat.href}
+                className="group relative bg-white rounded-2xl border border-gray-200 hover:border-gray-300 shadow-sm hover:shadow-xl transition-all duration-200 hover:-translate-y-1 flex flex-col overflow-hidden"
+                style={{ borderTop: `4px solid ${cat.borderColor}` }}
               >
-                Parkside PAMRS 500
-              </Link>{" "}
-              vendu chez Lidl jusqu&apos;à plus de 2000€ pour des modèles
-              haut de gamme comme le{" "}
-              <Link
-                href="/robot-tondeuse-mammotion"
-                className="text-orange hover:underline"
-              >
-                Mammotion Luba 2 AWD
+                {/* Image de la catégorie */}
+                <div className="relative h-48 bg-gray-50 overflow-hidden">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={cat.image}
+                    alt={cat.imageAlt}
+                    className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-300"
+                  />
+                  {/* Badge */}
+                  <span className={`absolute top-3 right-3 text-xs font-bold px-2.5 py-1 rounded-full ${cat.badge}`}>
+                    Comparatif
+                  </span>
+                </div>
+
+                {/* Contenu texte */}
+                <div className="flex flex-col gap-3 p-6">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-xl bg-gray-50 flex items-center justify-center text-2xl flex-shrink-0 group-hover:scale-110 transition-transform duration-200">
+                      {cat.emoji}
+                    </div>
+                    <h3
+                      className="text-xl font-extrabold group-hover:text-[#FF9900] transition-colors"
+                      style={{ color: "#1a3c1a" }}
+                    >
+                      {cat.titre}
+                    </h3>
+                  </div>
+
+                  <p className="text-sm leading-relaxed" style={{ color: "#555" }}>
+                    {cat.description}
+                  </p>
+
+                  <div className="flex items-center gap-1.5 text-sm font-semibold text-[#FF9900] group-hover:gap-3 transition-all mt-1">
+                    <span>Voir le comparatif</span>
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </div>
+                </div>
               </Link>
-              . Le segment le plus dynamique se situe entre 400€ et 800€,
-              où la concurrence entre{" "}
-              <Link
-                href="/robot-tondeuse-kress"
-                className="text-orange hover:underline"
-              >
-                Kress
-              </Link>
-              ,{" "}
-              <Link
-                href="/robot-tondeuse-worx"
-                className="text-orange hover:underline"
-              >
-                Worx
-              </Link>
-              ,{" "}
-              <Link
-                href="/robot-tondeuse-gardena"
-                className="text-orange hover:underline"
-              >
-                Gardena
-              </Link>{" "}
-              et{" "}
-              <Link
-                href="/robot-tondeuse-stihl"
-                className="text-orange hover:underline"
-              >
-                Stihl
-              </Link>{" "}
-              est particulièrement féroce, au bénéfice du consommateur.
-              Cette diversification des prix rend la tonte automatique
-              accessible à tous les budgets et toutes les tailles de
-              jardin.
-            </p>
-            <p>
-              La grande révolution technologique de 2026, c&apos;est
-              l&apos;essor des robots{" "}
-              <Link
-                href="/robot-tondeuse-sans-fil-peripherique"
-                className="text-orange hover:underline"
-              >
-                sans fil périphérique
-              </Link>
-              . Fini le câble à enterrer autour de la pelouse pendant des
-              heures : les technologies GPS, RTK (Real-Time Kinematic) et
-              Vision AI permettent désormais une installation en quelques
-              minutes. Le{" "}
-              <Link
-                href="/robot-tondeuse-gps"
-                className="text-orange hover:underline"
-              >
-                GPS offre une précision de 1 à 3 mètres
-              </Link>
-              , suffisante pour la plupart des jardins. Le RTK, utilisé
-              par{" "}
-              <Link
-                href="/robot-tondeuse-husqvarna"
-                className="text-orange hover:underline"
-              >
-                Husqvarna (EPOS)
-              </Link>{" "}
-              et Kress, atteint une précision centimétrique pour une tonte
-              en lignes parfaites. La Vision AI, portée par Worx et{" "}
-              <Link
-                href="/robot-tondeuse-ecovacs"
-                className="text-orange hover:underline"
-              >
-                Ecovacs
-              </Link>
-              , utilise des caméras embarquées pour reconnaître
-              l&apos;environnement sans aucune infrastructure externe.
-            </p>
-            <p>
-              Qui peut bénéficier d&apos;un robot tondeuse ? Absolument
-              tout le monde. Les propriétaires de petits jardins urbains de
-              250m2 trouveront des modèles compacts et ultra-silencieux
-              comme le Gardena Sileno Minimo. Les familles avec un jardin
-              moyen de 500 à 1000m2 ont l&apos;embarras du choix entre une
-              dizaine de modèles performants. Les propriétaires de grandes
-              propriétés jusqu&apos;à 3000m2 et plus peuvent compter sur
-              des robots puissants équipés de GPS et de traction intégrale.
-              Même les terrains en pente ne sont plus un obstacle : le
-              Mammotion Luba 2 AWD gère des inclinaisons jusqu&apos;à 75%.
-              En résumé, quel que soit votre jardin, votre budget ou vos
-              exigences, il existe en 2026 un robot tondeuse fait pour
-              vous.
-            </p>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* ========== 4. GUIDE RAPIDE "COMMENT CHOISIR" ========== */}
-      <section className="bg-gray-light px-4 py-16">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-2 text-center text-2xl font-bold text-gray-800 md:text-3xl">
-            Comment Choisir Son Robot Tondeuse : Les 4 Critères Essentiels
-          </h2>
-          <p className="mb-10 text-center text-gray-500">
-            Suivez ces quatre critères pour trouver le modèle parfait
-          </p>
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-gray-200 bg-white p-6">
-              <div className="mb-3 text-3xl">🌿</div>
-              <h3 className="mb-2 text-lg font-bold text-gray-800">
-                La surface de votre jardin
-              </h3>
-              <p className="leading-relaxed text-gray-600">
-                C&apos;est le critère numéro 1. Chaque robot tondeuse est
-                conçu pour une surface maximale spécifique. Pour garantir
-                des performances optimales, prévoyez toujours une marge de
-                +20% par rapport à la taille réelle de votre pelouse. Un
-                jardin de 800m2 nécessite un robot capable de couvrir au
-                moins 1000m2.
-              </p>
-            </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-6">
-              <div className="mb-3 text-3xl">⛰️</div>
-              <h3 className="mb-2 text-lg font-bold text-gray-800">
-                Le type de terrain
-              </h3>
-              <p className="leading-relaxed text-gray-600">
-                La pente de votre jardin, la présence d&apos;obstacles
-                (arbres, massifs, mobilier) et les zones séparées impactent
-                directement le choix du robot. Les pentes nécessitent des
-                modèles avec une bonne motricité. Les jardins complexes
-                avec plusieurs zones profitent des robots sans fil
-                multi-zones.
-              </p>
-            </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-6">
-              <div className="mb-3 text-3xl">📡</div>
-              <h3 className="mb-2 text-lg font-bold text-gray-800">
-                La technologie de navigation
-              </h3>
-              <p className="leading-relaxed text-gray-600">
-                Le fil périphérique est la solution économique et éprouvée
-                mais demande plusieurs heures d&apos;installation. Le
-                GPS/RTK supprime le câble pour une installation rapide et
-                une tonte en lignes, mais coûte plus cher. La Vision AI est
-                la plus simple mais encore récente.
-              </p>
-            </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-6">
-              <div className="mb-3 text-3xl">💶</div>
-              <h3 className="mb-2 text-lg font-bold text-gray-800">
-                Le budget
-              </h3>
-              <p className="leading-relaxed text-gray-600">
-                De 200€ pour une entrée de gamme Parkside à 2200€+ pour un
-                Husqvarna haut de gamme, définissez votre enveloppe avant
-                de comparer. N&apos;oubliez pas d&apos;inclure le coût des
-                lames de rechange et, éventuellement, l&apos;installation
-                professionnelle du fil périphérique (100-300€).
-              </p>
-            </div>
+      {/* ── COMPARER PAR MARQUE ───────────────────────────────────────── */}
+      <section className="bg-white py-14 sm:py-20">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-3" style={{ color: "#1a3c1a" }}>
+              Comparer par Marque
+            </h2>
+            <div className="mx-auto w-12 h-1 rounded-full" style={{ backgroundColor: "#FF9900" }} />
           </div>
 
-          {/* Tableau récapitulatif */}
-          <div className="mt-10 overflow-hidden rounded-xl border border-gray-200">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-gray-800 text-white">
-                <tr>
-                  <th className="px-4 py-3 font-semibold">Budget</th>
-                  <th className="px-4 py-3 font-semibold">
-                    Surface recommandée
-                  </th>
-                  <th className="px-4 py-3 font-semibold">
-                    Technologie conseillée
-                  </th>
-                  <th className="px-4 py-3 font-semibold">
-                    Exemple de modèle
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                <tr className="bg-white">
-                  <td className="px-4 py-3 font-medium text-gray-800">
-                    200€ - 400€
-                  </td>
-                  <td className="px-4 py-3 text-gray-600">250 - 500m²</td>
-                  <td className="px-4 py-3 text-gray-600">
-                    Fil périphérique
-                  </td>
-                  <td className="px-4 py-3 text-gray-600">
-                    Parkside PAMRS 500
-                  </td>
-                </tr>
-                <tr className="bg-gray-light">
-                  <td className="px-4 py-3 font-medium text-gray-800">
-                    400€ - 700€
-                  </td>
-                  <td className="px-4 py-3 text-gray-600">
-                    500 - 1000m²
-                  </td>
-                  <td className="px-4 py-3 text-gray-600">
-                    Fil périphérique
-                  </td>
-                  <td className="px-4 py-3 text-gray-600">
-                    Kress KR121E
-                  </td>
-                </tr>
-                <tr className="bg-white">
-                  <td className="px-4 py-3 font-medium text-gray-800">
-                    700€ - 1200€
-                  </td>
-                  <td className="px-4 py-3 text-gray-600">
-                    1000 - 2000m²
-                  </td>
-                  <td className="px-4 py-3 text-gray-600">
-                    GPS ou fil
-                  </td>
-                  <td className="px-4 py-3 text-gray-600">
-                    Husqvarna 310 ou Gardena Free
-                  </td>
-                </tr>
-                <tr className="bg-gray-light">
-                  <td className="px-4 py-3 font-medium text-gray-800">
-                    1200€+
-                  </td>
-                  <td className="px-4 py-3 text-gray-600">2000m²+</td>
-                  <td className="px-4 py-3 text-gray-600">GPS/RTK</td>
-                  <td className="px-4 py-3 text-gray-600">
-                    Husqvarna 320 Nera ou Mammotion Luba 2
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      {/* ========== 5. COMPARATIF PAR MARQUE ========== */}
-      <section className="bg-white px-4 py-16">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="mb-2 text-center text-2xl font-bold text-gray-800 md:text-3xl">
-            Comparer les Marques de Robots Tondeuses
-          </h2>
-          <p className="mx-auto mb-10 max-w-3xl text-center leading-relaxed text-gray-500">
-            Chaque marque a ses points forts. Husqvarna domine le haut de
-            gamme avec sa technologie EPOS sans fil, Kress offre le
-            meilleur rapport qualité/prix grâce au RTK abordable, Parkside
-            permet d&apos;accéder à la robotisation à petit prix via Lidl.
-            Stihl mise sur la qualité de fabrication allemande, Worx innove
-            avec la Vision AI, Gardena séduit par son silence légendaire,
-            Mammotion impressionne avec son GPS+RTK de précision
-            millimétrique, et Segway apporte son expertise en véhicules
-            autonomes.
-          </p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {brandCards.map((brand) => (
               <Link
                 key={brand.nom}
                 href={brand.href}
-                className="rounded-xl border border-gray-200 bg-white p-5 transition-all hover:border-orange hover:shadow-md"
+                className="group relative bg-white rounded-2xl border border-gray-200 hover:border-gray-300 shadow-sm hover:shadow-lg transition-all duration-200 hover:-translate-y-1 p-5 flex flex-col items-center text-center gap-2 overflow-hidden"
               >
-                <h3 className="text-lg font-bold text-gray-800">
+                <div
+                  className="absolute top-0 left-0 right-0 h-1"
+                  style={{ backgroundColor: brand.color }}
+                />
+                <span className="text-3xl">{brand.emoji}</span>
+                <h3 className="font-extrabold text-gray-900 group-hover:text-[#FF9900] transition-colors">
                   {brand.nom}
                 </h3>
-                <p className="mt-1 text-sm text-gray-500">
-                  {brand.tagline}
-                </p>
-                <p className="mt-2 text-sm font-semibold text-orange">
-                  {brand.prix}
-                </p>
-                <p className="mt-1 text-xs text-gray-400">
-                  {brand.count}
+                <p className="text-xs text-gray-500">{brand.count}</p>
+                <p className="text-xs font-semibold" style={{ color: brand.color }}>
+                  depuis {brand.prix}
                 </p>
               </Link>
             ))}
@@ -699,280 +280,58 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ========== 6. COMPARATIF PAR SURFACE ========== */}
-      <section className="bg-gray-light px-4 py-16">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-2 text-center text-2xl font-bold text-gray-800 md:text-3xl">
-            Choisir par Surface de Jardin
-          </h2>
-          <p className="mx-auto mb-10 max-w-2xl text-center leading-relaxed text-gray-500">
-            La surface de votre jardin est le premier critère de choix.
-            Chaque tranche de surface correspond à des modèles spécifiques
-            avec des technologies et des budgets adaptés. Sélectionnez
-            votre catégorie pour découvrir les meilleurs robots tondeuses
-            recommandés pour votre superficie.
-          </p>
-          <div className="grid gap-6 md:grid-cols-2">
-            {surfaceCards.map((card) => (
-              <Link
-                key={card.href}
-                href={card.href}
-                className="rounded-xl border border-gray-200 bg-white p-6 transition-all hover:border-orange hover:shadow-md"
-              >
-                <h3 className="text-lg font-bold text-gray-800">
-                  {card.label}
-                </h3>
-                <p className="mt-2 text-sm text-gray-500">
-                  {card.description}
-                </p>
-                <span className="mt-3 inline-block text-sm font-semibold text-orange">
-                  Voir les modèles →
-                </span>
-              </Link>
+      {/* ── NOTRE SÉLECTION TOP 5 ─────────────────────────────────────── */}
+      <section className="py-14 sm:py-20" style={{ backgroundColor: "#f8f9fa" }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <div className="text-center mb-12">
+            <h2 className="text-2xl sm:text-3xl font-extrabold mb-3" style={{ color: "#1a3c1a" }}>
+              Notre Sélection 2026
+            </h2>
+            <div className="mx-auto w-12 h-1 rounded-full mb-4" style={{ backgroundColor: "#FF9900" }} />
+            <p className="max-w-xl mx-auto text-sm sm:text-base" style={{ color: "#555" }}>
+              Les 5 robots tondeuses les mieux notés de notre comparatif.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            {top5.map((robot) => (
+              <CarteRobot key={robot.id} robot={robot} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* ========== 7. TECHNOLOGIE ========== */}
-      <section className="bg-white px-4 py-16">
-        <div className="mx-auto max-w-4xl">
-          <h2 className="mb-2 text-center text-2xl font-bold text-gray-800 md:text-3xl">
-            Fil Périphérique ou Sans Fil ? Comprendre les Technologies
-          </h2>
-          <p className="mb-10 text-center text-gray-500">
-            Le choix de la technologie de navigation impacte
-            l&apos;installation, le budget et la qualité de tonte
+      {/* ── DISCLAIMER AFFILIATION ────────────────────────────────────── */}
+      <section className="bg-amber-50 border-t border-amber-100 py-6">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-3">
+          <svg className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p className="text-xs text-amber-800 leading-relaxed">
+            <strong>Information :</strong> Ce site participe au Programme Partenaires d&apos;Amazon EU.
+            En tant que Partenaire Amazon, nous percevons une commission sur les achats qualifiés.
+            Cela ne modifie en rien nos avis ni l&apos;objectivité de nos comparatifs.
+            Les prix peuvent varier — vérifiez le prix actuel sur Amazon.
           </p>
-          <div className="grid gap-6 md:grid-cols-2">
-            {/* Avec fil */}
-            <div className="rounded-xl border border-gray-200 bg-white p-6">
-              <h3 className="mb-3 text-xl font-bold text-gray-800">
-                Avec fil périphérique
-              </h3>
-              <p className="mb-3 text-sm leading-relaxed text-gray-600">
-                Le robot suit un câble enterré ou posé en surface qui
-                délimite la zone de tonte. C&apos;est la technologie la plus
-                ancienne et la plus éprouvée du marché, utilisée depuis
-                plus de 25 ans.
-              </p>
-              <div className="mb-3">
-                <h4 className="text-sm font-semibold text-green-700">
-                  Avantages
-                </h4>
-                <ul className="mt-1 space-y-1 text-sm text-gray-600">
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-500">+</span> Prix
-                    accessible dès 199€
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-500">+</span> Fiabilité
-                    éprouvée depuis 25+ ans
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-500">+</span> Délimitation
-                    très précise
-                  </li>
-                </ul>
-              </div>
-              <div className="mb-3">
-                <h4 className="text-sm font-semibold text-red-600">
-                  Inconvénients
-                </h4>
-                <ul className="mt-1 space-y-1 text-sm text-gray-600">
-                  <li className="flex items-start gap-2">
-                    <span className="text-red-400">-</span> Installation
-                    longue (3-5h)
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-red-400">-</span> Câble visible
-                    ou à enterrer
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-red-400">-</span> Tonte
-                    aléatoire
-                  </li>
-                </ul>
-              </div>
-              <p className="text-sm text-gray-500">
-                <strong>Pour qui :</strong> petits à moyens jardins,
-                budgets serrés, terrains simples
-              </p>
-            </div>
-
-            {/* Sans fil */}
-            <div className="rounded-xl border border-orange/30 bg-orange/5 p-6">
-              <h3 className="mb-3 text-xl font-bold text-gray-800">
-                Sans fil GPS/RTK
-              </h3>
-              <p className="mb-3 text-sm leading-relaxed text-gray-600">
-                Le robot utilise le GPS, le RTK ou la Vision AI pour se
-                repérer et cartographier votre jardin sans aucun câble.
-                L&apos;installation se fait en quelques minutes via une
-                application smartphone.
-              </p>
-              <div className="mb-3">
-                <h4 className="text-sm font-semibold text-green-700">
-                  Avantages
-                </h4>
-                <ul className="mt-1 space-y-1 text-sm text-gray-600">
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-500">+</span> Installation
-                    ultra-rapide (10-30min)
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-500">+</span> Gestion
-                    multi-zones facile
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-green-500">+</span> Tonte en
-                    lignes précises (RTK)
-                  </li>
-                </ul>
-              </div>
-              <div className="mb-3">
-                <h4 className="text-sm font-semibold text-red-600">
-                  Inconvénients
-                </h4>
-                <ul className="mt-1 space-y-1 text-sm text-gray-600">
-                  <li className="flex items-start gap-2">
-                    <span className="text-red-400">-</span> Prix plus
-                    élevé (dès 749€)
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-red-400">-</span> Dépendance au
-                    signal GPS
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <span className="text-red-400">-</span> Technologie
-                    plus récente
-                  </li>
-                </ul>
-              </div>
-              <p className="text-sm text-gray-500">
-                <strong>Pour qui :</strong> moyens à grands jardins,
-                terrains complexes, recherche de simplicité
-              </p>
-            </div>
-          </div>
-          <div className="mt-8 text-center">
-            <Link
-              href="/robot-tondeuse-sans-fil-peripherique"
-              className="inline-flex items-center gap-2 rounded-lg bg-orange px-6 py-3 font-semibold text-white transition-colors hover:bg-orange-dark"
-            >
-              Voir notre guide complet
-              <svg
-                className="h-5 w-5"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* ========== 8. AVIS CLIENTS ========== */}
-      <section className="bg-gray-light px-4 py-16">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-2xl font-bold text-gray-800 md:text-3xl">
-            Ce Que Disent Nos Lecteurs
-          </h2>
-          <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-xl border border-gray-200 bg-white p-6">
-              <div className="mb-3 text-orange">⭐⭐⭐⭐⭐</div>
-              <p className="mb-4 text-sm italic leading-relaxed text-gray-600">
-                &ldquo;Mon Husqvarna 310 tond seul depuis 2 ans,
-                impeccable. La pelouse n&apos;a jamais été aussi belle. Je
-                regrette de ne pas l&apos;avoir acheté plus tôt.&rdquo;
-              </p>
-              <div className="border-t border-gray-200 pt-3">
-                <p className="font-semibold text-gray-800">
-                  Jean-Pierre M.
-                </p>
-                <p className="text-xs text-gray-500">Lyon</p>
-              </div>
-            </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-6">
-              <div className="mb-3 text-orange">⭐⭐⭐⭐⭐</div>
-              <p className="mb-4 text-sm italic leading-relaxed text-gray-600">
-                &ldquo;Le Kress KR121E est une vraie révélation.
-                Silencieux, efficace, et le prix est imbattable. Mes
-                voisins m&apos;ont tous demandé la référence !&rdquo;
-              </p>
-              <div className="border-t border-gray-200 pt-3">
-                <p className="font-semibold text-gray-800">Sophie L.</p>
-                <p className="text-xs text-gray-500">Bordeaux</p>
-              </div>
-            </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-6">
-              <div className="mb-3 text-orange">⭐⭐⭐⭐</div>
-              <p className="mb-4 text-sm italic leading-relaxed text-gray-600">
-                &ldquo;Le Mammotion Luba 2 pour mon grand terrain de
-                2500m2. L&apos;installation sans fil en 30 minutes,
-                c&apos;est magique. GPS ultra précis.&rdquo;
-              </p>
-              <div className="border-t border-gray-200 pt-3">
-                <p className="font-semibold text-gray-800">Marc D.</p>
-                <p className="text-xs text-gray-500">Lille</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Schema JSON-LD */}
+      <Script id="schema-website" type="application/ld+json" strategy="afterInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "RobotTondeuse.fr",
+        "url": "https://www.robottondeuse.fr",
+        "description": "Comparatif indépendant des meilleurs robots tondeuses 2026 — avis, tests et prix Amazon France",
+        "inLanguage": "fr-FR",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": "https://www.robottondeuse.fr/?q={search_term_string}",
+          "query-input": "required name=search_term_string"
+        }
+      }) }} />
 
-      {/* ========== 9. FAQ ========== */}
-      <section className="bg-white px-4 py-16">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="mb-2 text-center text-2xl font-bold text-gray-800 md:text-3xl">
-            Questions Fréquentes sur les Robots Tondeuses
-          </h2>
-          <p className="mb-10 text-center text-gray-500">
-            Tout savoir avant d&apos;acheter votre robot tondeuse
-          </p>
-          <FAQ items={faqItems} />
-        </div>
-      </section>
-
-      {/* ========== 10. CONCLUSION CTA ========== */}
-      <section className="bg-gradient-to-br from-green-900 via-gray-800 to-gray-900 px-4 py-16 text-white">
-        <div className="mx-auto max-w-3xl text-center">
-          <h2 className="mb-6 text-2xl font-bold md:text-3xl">
-            Prêt à Choisir Votre Robot Tondeuse ?
-          </h2>
-          <p className="mx-auto mb-8 max-w-2xl leading-relaxed text-gray-300">
-            Vous avez maintenant toutes les clés pour faire le bon choix.
-            Notre comparatif complet de 24 modèles vous guidera vers le
-            robot tondeuse idéal selon votre jardin, votre budget et vos
-            attentes. Que vous optiez pour la fiabilité éprouvée
-            d&apos;Husqvarna, le rapport qualité/prix de Kress, la
-            simplicité de Parkside ou l&apos;innovation sans fil de
-            Mammotion, vous trouverez forcément le modèle qui correspond à
-            vos besoins.
-          </p>
-          <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              href="/meilleur-robot-tondeuse"
-              className="inline-flex items-center gap-2 rounded-lg bg-orange px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-orange-dark"
-            >
-              Voir le comparatif complet →
-            </Link>
-            <Link
-              href="/robot-tondeuse-sans-fil-peripherique"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-8 py-4 text-lg font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Robots sans fil périphérique →
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }
