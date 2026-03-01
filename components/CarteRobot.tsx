@@ -10,14 +10,24 @@ interface CarteRobotProps {
 export default function CarteRobot({ robot }: CarteRobotProps) {
   return (
     <div className="flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md">
-      <Link href={`/robot-tondeuse/${robot.slug}`} className="relative block bg-green-100 p-6">
+      <Link href={`/robot-tondeuse/${robot.slug}`} className="relative block overflow-hidden bg-gray-50 p-4">
         {robot.badge && (
-          <span className="absolute left-3 top-3 rounded-full bg-orange px-3 py-1 text-xs font-semibold text-white">
+          <span className="absolute left-3 top-3 z-10 rounded-full bg-orange px-3 py-1 text-xs font-semibold text-white shadow">
             {robot.badge}
           </span>
         )}
-        <div className="flex h-40 items-center justify-center text-6xl">
-          🤖
+        <div className="flex h-44 items-center justify-center">
+          {robot.image ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={robot.image}
+              alt={`${robot.nom} - robot tondeuse`}
+              className="h-full w-full object-contain transition-transform duration-300 hover:scale-105"
+              loading="lazy"
+            />
+          ) : (
+            <span className="text-6xl">🤖</span>
+          )}
         </div>
       </Link>
 

@@ -134,11 +134,20 @@ export default async function RobotTondeusePage({
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-8 md:grid-cols-2">
             {/* Image placeholder */}
-            <div className="flex items-center justify-center rounded-2xl bg-green-100 p-8">
-              <div className="text-center">
-                <div className="text-9xl">🤖</div>
-                <p className="mt-4 text-sm text-gray-500">{robot.nom}</p>
-              </div>
+            <div className="flex items-center justify-center rounded-2xl bg-gray-50 p-8 overflow-hidden">
+              {robot.image ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={robot.image}
+                  alt={`${robot.nom} - robot tondeuse`}
+                  className="max-h-80 w-full object-contain"
+                />
+              ) : (
+                <div className="text-center">
+                  <div className="text-9xl">🤖</div>
+                  <p className="mt-4 text-sm text-gray-500">{robot.nom}</p>
+                </div>
+              )}
             </div>
 
             {/* Info principale */}

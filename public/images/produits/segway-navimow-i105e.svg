@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <rect width="400" height="300" fill="#fff7ed" rx="12"/>
+  <!-- Robot body -->
+  <ellipse cx="200" cy="180" rx="110" ry="55" fill="#ea580c" opacity="0.9"/>
+  <rect x="90" y="130" width="220" height="50" rx="25" fill="#ea580c"/>
+  <!-- Wheels -->
+  <ellipse cx="120" cy="210" rx="30" ry="15" fill="#1e293b"/>
+  <ellipse cx="280" cy="210" rx="30" ry="15" fill="#1e293b"/>
+  <ellipse cx="120" cy="210" rx="20" ry="10" fill="#334155"/>
+  <ellipse cx="280" cy="210" rx="20" ry="10" fill="#334155"/>
+  <!-- Top panel -->
+  <rect x="140" y="115" width="120" height="30" rx="8" fill="white" opacity="0.3"/>
+  <!-- LED -->
+  <circle cx="175" cy="130" r="5" fill="#4ade80"/>
+  <circle cx="195" cy="130" r="5" fill="#4ade80" opacity="0.6"/>
+  <circle cx="215" cy="130" r="5" fill="#4ade80" opacity="0.3"/>
+  <!-- Charging base -->
+  <rect x="160" y="225" width="80" height="12" rx="4" fill="#ea580c" opacity="0.4"/>
+  <!-- Text -->
+  <text x="200" y="75" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" fill="#ea580c" text-anchor="middle">Segway</text>
+  <text x="200" y="95" font-family="Inter,Arial,sans-serif" font-size="14" font-weight="600" fill="#ea580c" text-anchor="middle" opacity="0.8">i105E</text>
+  <text x="200" y="265" font-family="Inter,Arial,sans-serif" font-size="11" fill="#64748b" text-anchor="middle">Image produit</text>
+</svg>
