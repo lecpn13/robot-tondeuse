@@ -64,6 +64,44 @@ export default function Header() {
           </div>
         )}
       </div>
+      {/* Barre marques / surfaces */}
+      <div className="border-t border-gray-100 bg-gray-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-1 overflow-x-auto py-2 scrollbar-hide">
+            <span className="text-xs font-bold text-gray-400 uppercase tracking-wide mr-2 whitespace-nowrap">Marques :</span>
+            {[
+              {href:"/robot-tondeuse-husqvarna", label:"Husqvarna", color:"#1a3c1a"},
+              {href:"/robot-tondeuse-kress", label:"Kress", color:"#16a34a"},
+              {href:"/robot-tondeuse-stihl", label:"Stihl", color:"#ea580c"},
+              {href:"/robot-tondeuse-worx", label:"Worx", color:"#2563eb"},
+              {href:"/robot-tondeuse-parkside", label:"Parkside", color:"#dc2626"},
+              {href:"/robot-tondeuse-gardena", label:"Gardena", color:"#059669"},
+              {href:"/robot-tondeuse-mammotion", label:"Mammotion", color:"#0891b2"},
+              {href:"/robot-tondeuse-segway", label:"Segway", color:"#7c3aed"},
+              {href:"/robot-tondeuse-ecovacs", label:"Ecovacs", color:"#0e7490"},
+            ].map(m => (
+              <Link key={m.href} href={m.href}
+                className="whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold text-white transition-opacity hover:opacity-80"
+                style={{backgroundColor: m.color}}>
+                {m.label}
+              </Link>
+            ))}
+            <span className="text-gray-300 mx-1">|</span>
+            <span className="text-xs font-bold text-gray-400 uppercase tracking-wide mr-2 whitespace-nowrap">Surfaces :</span>
+            {[
+              {href:"/robot-tondeuse-500m2", label:"≤500m²"},
+              {href:"/robot-tondeuse-1000m2", label:"1000m²"},
+              {href:"/robot-tondeuse-2000m2", label:"2000m²"},
+              {href:"/robot-tondeuse-3000m2", label:"3000m²+"},
+            ].map(s => (
+              <Link key={s.href} href={s.href}
+                className="whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800 hover:bg-green-200 transition-colors">
+                {s.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
     </header>
   );
 }

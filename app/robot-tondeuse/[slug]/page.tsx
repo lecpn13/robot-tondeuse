@@ -118,75 +118,42 @@ export default async function RobotTondeusePage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
 
-      {/* Breadcrumb */}
-      <div className="mx-auto max-w-7xl px-4 pt-4">
-        <Breadcrumb
-          items={[
-            { label: "Accueil", href: "/" },
-            { label: brandLabel, href: brandPage },
-            { label: robot.nom },
-          ]}
-        />
-      </div>
-
-      {/* Hero */}
-      <section className="bg-white px-4 py-8 md:py-12">
+      {/* Hero fiche produit */}
+      <section style={{background:"linear-gradient(135deg,#1a3c1a,#2d6a2d)"}} className="text-white px-4 py-10">
         <div className="mx-auto max-w-6xl">
-          <div className="grid gap-8 md:grid-cols-2">
-            {/* Image placeholder */}
-            <div className="flex items-center justify-center rounded-2xl bg-gray-50 p-8 overflow-hidden">
+          <Breadcrumb items={[{label:"Accueil",href:"/"},{label:"Robots tondeuses",href:"/meilleur-robot-tondeuse"},{label:robot.nom}]} />
+          <div className="mt-6 grid gap-8 md:grid-cols-2 items-center">
+            {/* Image produit */}
+            <div className="flex items-center justify-center rounded-2xl bg-white/10 p-8 backdrop-blur">
               {robot.image ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={robot.image}
-                  alt={`${robot.nom} - robot tondeuse`}
-                  className="max-h-80 w-full object-contain"
-                />
+                <img src={robot.image} alt={robot.nom} className="max-h-72 w-full object-contain drop-shadow-2xl" />
               ) : (
-                <div className="text-center">
-                  <div className="text-9xl">🤖</div>
-                  <p className="mt-4 text-sm text-gray-500">{robot.nom}</p>
-                </div>
+                <span className="text-9xl">🤖</span>
               )}
             </div>
-
-            {/* Info principale */}
-            <div className="flex flex-col justify-center">
-              <h1 className="mb-4 text-2xl font-extrabold text-gray-800 md:text-3xl">
-                {robot.nom} : Notre Avis Complet et Meilleur Prix
-              </h1>
-
-              <div className="mb-4 flex flex-wrap items-center gap-3">
-                <NoteEtoiles note={robot.note} taille={24} />
-                <span className="rounded-full bg-gray-light px-3 py-1 text-sm font-medium text-gray-600">
-                  {robot.surface_m2} m&sup2;
-                </span>
-                <span className="rounded-full bg-gray-light px-3 py-1 text-sm font-medium text-gray-600">
-                  {robot.technologie}
-                </span>
-                {robot.sans_fil && (
-                  <span className="rounded-full bg-orange/10 px-3 py-1 text-sm font-medium text-orange">
-                    Sans fil
-                  </span>
-                )}
-                {robot.badge && (
-                  <span className="rounded-full bg-orange px-3 py-1 text-sm font-semibold text-white">
-                    {robot.badge}
-                  </span>
-                )}
+            {/* Infos */}
+            <div>
+              {robot.badge && (
+                <span className="inline-block mb-3 bg-orange-500 text-white text-xs font-bold px-3 py-1 rounded-full">{robot.badge}</span>
+              )}
+              <h1 className="text-2xl md:text-3xl font-extrabold mb-4 text-white">{robot.nom} — Avis &amp; Test 2026</h1>
+              <NoteEtoiles note={robot.note} taille={24} />
+              <div className="mt-4 flex flex-wrap gap-3">
+                <span className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">🌿 {robot.surface_m2} m²</span>
+                <span className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">🔊 {robot.niveau_bruit_db} dB</span>
+                <span className="bg-white/20 px-3 py-1 rounded-full text-sm font-medium">⛰️ Pentes {robot.pente_max}%</span>
+                {robot.sans_fil && <span className="bg-orange-500 px-3 py-1 rounded-full text-sm font-bold">📡 Sans fil</span>}
               </div>
-
-              <div className="mb-6">
-                <span className="text-4xl font-extrabold text-gray-800">
-                  {robot.prix}&euro;
-                </span>
+              <p className="mt-4 text-green-100 text-sm leading-relaxed">{robot.description_courte}</p>
+              <div className="mt-6 flex gap-3">
+                <a href={robot.lien_amazon} target="_blank" rel="noopener noreferrer nofollow"
+                  className="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-white shadow-lg"
+                  style={{background:"linear-gradient(135deg,#FF9900,#e67e22)"}}>
+                  🛒 Voir sur Amazon
+                </a>
+                <span className="flex items-center px-4 py-3 rounded-xl bg-white/10 font-extrabold text-2xl">{robot.prix}€</span>
               </div>
-
-              <BoutonAmazon
-                href={robot.lien_amazon}
-                texte={`Voir le ${robot.nom} sur Amazon`}
-                grand
-              />
             </div>
           </div>
         </div>
