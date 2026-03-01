@@ -176,6 +176,17 @@ export default function RobotTondeuseParkside() {
                   )}
                 </div>
                 <div className="p-6">
+                  <div className="grid gap-6 md:grid-cols-[200px_1fr] mb-6">
+                    {robot.image && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={robot.image}
+                        alt={robot.nom}
+                        className="w-full h-48 object-contain bg-gray-50 rounded-xl p-3"
+                        loading="lazy"
+                      />
+                    )}
+                    <div>
                   <div className="mb-4 flex flex-wrap items-center gap-4">
                     <NoteEtoiles note={robot.note} />
                     <span className="text-2xl font-bold text-gray-800">
@@ -193,6 +204,8 @@ export default function RobotTondeuseParkside() {
                   <p className="mb-4 text-gray-600 leading-relaxed">
                     {robot.description_longue}
                   </p>
+                    </div>
+                  </div>
                   <div className="grid gap-4 md:grid-cols-2">
                     <div>
                       <h4 className="mb-2 font-semibold text-green-700">

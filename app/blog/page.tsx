@@ -89,10 +89,18 @@ export default function BlogPage() {
               className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md"
             >
               <Link href={`/blog/${article.slug}`}>
-                <div className="flex h-48 items-center justify-center bg-gradient-to-br from-green-50 to-green-100">
-                  <span className="text-6xl" role="img" aria-label="Article">
-                    📝
-                  </span>
+                <div className="flex h-48 items-center justify-center bg-gradient-to-br from-green-50 to-green-100 overflow-hidden">
+                  {article.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={article.image}
+                      alt={article.titre}
+                      className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span className="text-6xl" role="img" aria-label="Article">📝</span>
+                  )}
                 </div>
               </Link>
 

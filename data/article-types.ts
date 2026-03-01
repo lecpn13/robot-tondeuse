@@ -7,4 +7,5 @@ export interface Article {
   contenu: string;
   faq: { question: string; reponse: string }[];
   liens_internes: { texte: string; href: string }[];
+  image?: string;
 }
