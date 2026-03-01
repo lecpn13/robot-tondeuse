@@ -87,17 +87,20 @@ export default function RobotTondeuseParkside() {
       </div>
 
       {/* Hero */}
-      <section className="bg-gradient-to-br from-gray-800 to-gray-900 px-4 py-12 text-white md:py-16">
-        <div className="mx-auto max-w-4xl text-center">
-          <h1 className="mb-4 text-3xl font-extrabold leading-tight md:text-4xl">
-            Robot Tondeuse Parkside (Lidl) : Notre Avis sur les{" "}
-            <span className="text-orange">PAMRS 2026</span>
-          </h1>
-          <p className="text-lg text-gray-300">
-            Les robots tondeuses les moins chers du marché à partir de 199€.
-            Découvrez notre avis complet sur les Parkside PAMRS 500 A1 et
-            1000 A1 vendus chez Lidl.
-          </p>
+      <section className="px-4 py-12 text-white md:py-16" style={{background:"linear-gradient(135deg,#1a3c1a 0%,#2d6a2d 100%)"}}>
+        <div className="mx-auto max-w-4xl flex items-center justify-between">
+          <div className="text-center md:text-left">
+            <h1 className="mb-4 text-3xl font-extrabold leading-tight md:text-4xl">
+              Robot Tondeuse Parkside (Lidl) : Notre Avis sur les{" "}
+              <span className="text-orange">PAMRS 2026</span>
+            </h1>
+            <p className="text-lg text-green-200">
+              Les robots tondeuses les moins chers du marché à partir de 199€.
+              Découvrez notre avis complet sur les Parkside PAMRS 500 A1 et
+              1000 A1 vendus chez Lidl.
+            </p>
+          </div>
+          <img src="/images/produits/parkside-1000.jpg" alt="Parkside PAMRS" className="hidden md:block w-48 h-48 object-contain opacity-90" />
         </div>
       </section>
 

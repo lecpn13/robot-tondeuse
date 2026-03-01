@@ -193,13 +193,13 @@ export default function FAQPage() {
         />
       </div>
 
-      <section className="bg-gradient-to-br from-gray-800 to-gray-900 px-4 py-12 text-white md:py-16">
+      <section className="px-4 py-12 text-white md:py-16" style={{background:"linear-gradient(135deg,#1a3c1a 0%,#2d6a2d 100%)"}}>
         <div className="mx-auto max-w-4xl text-center">
           <h1 className="mb-4 text-3xl font-extrabold leading-tight md:text-4xl">
             Questions Fréquentes sur les{" "}
             <span className="text-orange">Robots Tondeuses</span>
           </h1>
-          <p className="text-lg text-gray-300">
+          <p className="text-lg text-green-200">
             Retrouvez toutes les réponses à vos questions sur le choix,
             l&apos;installation, l&apos;utilisation et l&apos;entretien des
             robots tondeuses.

@@ -71,16 +71,16 @@ export default function BlogPage() {
           ]}
         />
 
-        <h1 className="mt-6 text-3xl font-extrabold text-gray-800 md:text-4xl">
-          Blog Robot Tondeuse : Tous Nos Guides et Conseils
-        </h1>
+      </div>
 
-        <p className="mt-4 text-lg text-gray-600 leading-relaxed">
-          Retrouvez tous nos articles, guides et tutoriels pour bien choisir,
-          installer et entretenir votre robot tondeuse. Des conseils d&apos;experts
-          pour profiter pleinement de votre pelouse sans effort.
-        </p>
+      <section className="text-white py-12 px-4" style={{background:"linear-gradient(135deg,#1a3c1a 0%,#2d6a2d 100%)"}}>
+        <div className="max-w-4xl mx-auto">
+          <h1 className="text-3xl font-extrabold mb-3">Blog Robot Tondeuse</h1>
+          <p className="text-green-200">Guides, conseils et tutoriels pour bien choisir et entretenir votre robot tondeuse.</p>
+        </div>
+      </section>
 
+      <div className="mx-auto max-w-5xl px-4 py-10">
         {/* Articles Grid */}
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           {typedArticles.map((article) => (

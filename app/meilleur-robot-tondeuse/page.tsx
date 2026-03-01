@@ -100,13 +100,13 @@ export default function MeilleurRobotTondeuse() {
         />
       </div>
 
-      <section className="bg-gradient-to-br from-gray-800 to-gray-900 px-4 py-12 text-white md:py-16">
+      <section className="px-4 py-12 text-white md:py-16" style={{background:"linear-gradient(135deg,#1a3c1a 0%,#2d6a2d 100%)"}}>
         <div className="mx-auto max-w-4xl text-center">
           <h1 className="mb-4 text-3xl font-extrabold leading-tight md:text-4xl">
             Meilleur Robot Tondeuse 2026 : Notre Sélection et{" "}
             <span className="text-orange">Comparatif</span>
           </h1>
-          <p className="text-lg text-gray-300">
+          <p className="text-lg text-green-200">
             Nous avons analysé et comparé 24 modèles de 8 marques différentes
             pour vous aider à trouver le robot tondeuse parfait pour votre
             jardin.
