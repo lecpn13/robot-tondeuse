@@ -46,7 +46,7 @@
         "href": "/robot-tondeuse-1000m2"
       }
     ],
-    "image": "/images/produits/husqvarna-automower-310-mark-ii.jpg"
+    "image": "/images/produits/husqvarna-310.jpg"
   },
   {
     "slug": "robot-tondeuse-sans-fil-vs-avec-fil",
@@ -91,7 +91,7 @@
         "href": "/robot-tondeuse-husqvarna"
       }
     ],
-    "image": "/images/produits/husqvarna-automower-320-nera.jpg"
+    "image": "/images/produits/husqvarna-320-nera.jpg"
   },
   {
     "slug": "installer-robot-tondeuse",
@@ -140,7 +140,7 @@
         "href": "/robot-tondeuse-husqvarna"
       }
     ],
-    "image": "/images/produits/kress-kr161e-mission-rtk.svg"
+    "image": "/images/produits/kress-kr121e.jpg"
   },
   {
     "slug": "robot-tondeuse-pente",
@@ -185,7 +185,7 @@
         "href": "/blog/robot-tondeuse-grande-surface"
       }
     ],
-    "image": "/images/produits/mammotion-luba-2-awd-3000.svg"
+    "image": "/images/produits/mammotion-luba2.jpg"
   },
   {
     "slug": "entretien-robot-tondeuse",
@@ -275,7 +275,7 @@
         "href": "/blog/hivernage-robot-tondeuse"
       }
     ],
-    "image": "/images/produits/gardena-sileno-life-750.jpg"
+    "image": "/images/produits/gardena-life.jpg"
   },
   {
     "slug": "robot-tondeuse-grande-surface",
@@ -324,7 +324,7 @@
         "href": "/blog/comment-choisir-robot-tondeuse"
       }
     ],
-    "image": "/images/produits/mammotion-luba-2-awd-3000.svg"
+    "image": "/images/produits/mammotion-luba2.jpg"
   },
   {
     "slug": "hivernage-robot-tondeuse",
@@ -365,6 +365,6 @@
         "href": "/meilleur-robot-tondeuse"
       }
     ],
-    "image": "/images/produits/husqvarna-automower-305.jpg"
+    "image": "/images/produits/husqvarna-305.jpg"
   }
 ]
